@@ -20,11 +20,12 @@ class LearningAgent:
 
         related = find_related(card.tags)
 
+        lift_str = f"{card.primary_metric_lift:.2%}" if card.primary_metric_lift else "N/A"
         narrative = call_claude(
             f"Write 2-3 sentences summarising what this experiment taught us and what to test next.\n"
             f"Hypothesis: {brief.hypothesis}\n"
             f"Outcome: {card.outcome}\n"
-            f"Lift: {card.primary_metric_lift:.2%if card.primary_metric_lift else 'N/A'}\n"
+            f"Lift: {lift_str}\n"
             f"Decision: {decision.recommendation.value}\n"
             f"Related past experiments: {related or 'none'}"
         )
