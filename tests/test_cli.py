@@ -22,9 +22,9 @@ def _mock_brief():
 def test_design_command_success():
     mock_brief = _mock_brief()
     with patch("xpagent.cli.DesignAgent") as MockAgent, \
-         patch("xpagent.cli.LocalBackend") as MockBackend:
+         patch("xpagent.cli._backend") as mock_backend:
         MockAgent.return_value.run.return_value = mock_brief
-        MockBackend.return_value.save_brief.return_value = None
+        mock_backend.save_brief.return_value = None
 
         result = runner.invoke(app, ["design", "social proof increases conversion"])
 
