@@ -7,8 +7,9 @@ from xpagent.models.brief import ExperimentBrief
 class LocalBackend:
     def __init__(self, base_dir: Path | str | None = None):
         if base_dir is None:
-            base_dir = Path(__file__).parent.parent / "experiments"
-        self.base_dir = Path(base_dir) / "experiments"
+            self.base_dir = Path(__file__).parent.parent / "experiments"
+        else:
+            self.base_dir = Path(base_dir) / "experiments"
 
     def _exp_path(self, exp_id: str) -> Path:
         path = self.base_dir / exp_id
