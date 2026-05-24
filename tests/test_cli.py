@@ -26,7 +26,7 @@ def test_design_command_success():
         MockAgent.return_value.run.return_value = mock_brief
         MockBackend.return_value.save_brief.return_value = None
 
-        result = runner.invoke(app, ["social proof increases conversion"])
+        result = runner.invoke(app, ["design", "social proof increases conversion"])
 
     assert result.exit_code == 0
     assert "exp_abc123" in result.output
@@ -35,7 +35,7 @@ def test_design_command_success():
 def test_design_command_validation_failure():
     with patch("xpagent.cli.DesignAgent") as MockAgent:
         MockAgent.return_value.run.side_effect = ValueError("validation_failed: not specific")
-        result = runner.invoke(app, ["make things better"])
+        result = runner.invoke(app, ["design", "make things better"])
 
     assert result.exit_code == 1
     assert "validation_failed" in result.output

@@ -6,6 +6,11 @@ from xpagent.storage import LocalBackend
 app = typer.Typer(help="xp-agent: A/B experiment lifecycle CLI")
 
 
+@app.callback()
+def callback():
+    """xp-agent: A/B experiment lifecycle CLI"""
+
+
 @app.command()
 def design(hypothesis: str = typer.Argument(..., help="Free-text experiment hypothesis")):
     """Design an A/B experiment from a hypothesis."""
