@@ -1,4 +1,5 @@
 from __future__ import annotations
+import json
 from pathlib import Path
 import typer
 import pandas as pd
@@ -102,7 +103,7 @@ def synthesise(exp_id: str = typer.Option(..., "--exp-id")):
     card = agent.run(brief, analysis, decision)
     card_path = Path("experiments") / exp_id / "learning_card.md"
     card_path.parent.mkdir(parents=True, exist_ok=True)
-    card_path.write_text(card.model_dump_json(indent=2))
+    card_path.write_text(json.dumps(card.model_dump(mode="json"), indent=2))
     typer.echo(f"Learning card saved: {card_path}")
     typer.echo(f"  Outcome: {card.outcome}")
     typer.echo(f"  Tags: {', '.join(card.tags)}")
@@ -132,7 +133,7 @@ def run_pipeline(
     card = LearningAgent().run(brief, analysis, decision)
     card_path = Path("experiments") / exp_id / "learning_card.md"
     card_path.parent.mkdir(parents=True, exist_ok=True)
-    card_path.write_text(card.model_dump_json(indent=2))
+    card_path.write_text(json.dumps(card.model_dump(mode="json"), indent=2))
     typer.echo(f"  Learning card: {card_path}")
 
     typer.echo(f"\nPipeline complete. Recommendation: {decision.recommendation}")
