@@ -22,3 +22,8 @@ build-backend = "hatchling.build"
 testpaths = ["tests"]
 addopts = "-v"
 markers = ["integration: requires real Claude API calls (deselect with -m 'not integration')"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
