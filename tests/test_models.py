@@ -1,3 +1,4 @@
+import json
 from xpagent.models.brief import ValidationResult, MetricSuggestion, ExperimentBrief
 from xpagent.models.health import SRMResult, GuardrailStatus, NoveltyResult, StoppingDecision, HealthReport
 from xpagent.models.analysis import FrequentistResult, BayesianResult, AnalysisReport
@@ -39,3 +40,19 @@ def test_decision_report_recommendation_values():
     assert Recommendation.SHIP == "SHIP"
     assert Recommendation.DO_NOT_SHIP == "DO_NOT_SHIP"
     assert Recommendation.EXTEND == "EXTEND"
+
+
+def test_brief_json_serializable():
+    brief = ExperimentBrief(
+        exp_id="exp_json",
+        hypothesis="test",
+        primary_metric="conversion_rate",
+        guardrail_metrics=["arpu"],
+        mde=0.05,
+        sample_size_per_variant=10000,
+        estimated_runtime_days=14,
+    )
+    # model_dump(mode='json') converts datetime to ISO string
+    dumped = brief.model_dump(mode='json')
+    serialized = json.dumps(dumped)  # Must not raise
+    assert "exp_json" in serialized

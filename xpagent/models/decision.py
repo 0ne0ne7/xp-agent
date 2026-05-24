@@ -1,7 +1,7 @@
 from __future__ import annotations
 from enum import Enum
 from typing import Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Recommendation(str, Enum):
@@ -35,5 +35,5 @@ class DecisionReport(BaseModel):
     confidence: str  # "high" | "medium" | "low"
     reasoning: str
     estimated_annual_impact_gbp: Optional[float] = None
-    caveats: list[str] = []
+    caveats: list[str] = Field(default_factory=list)
     alternative: Optional[str] = None

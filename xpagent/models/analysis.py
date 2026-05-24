@@ -1,6 +1,6 @@
 from __future__ import annotations
 from typing import Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class FrequentistResult(BaseModel):
@@ -35,6 +35,6 @@ class AnalysisReport(BaseModel):
     frequentist: Optional[FrequentistResult] = None
     bayesian: Optional[BayesianResult] = None
     effect_size_cohens_d: Optional[float] = None
-    segments: list[SegmentResult] = []
+    segments: list[SegmentResult] = Field(default_factory=list)
     narrative: str = ""
     recommended_extension_days: Optional[int] = None
